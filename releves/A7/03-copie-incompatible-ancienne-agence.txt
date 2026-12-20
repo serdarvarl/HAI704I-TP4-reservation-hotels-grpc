@@ -1,0 +1,18 @@
+Contexte : COPIE de l'hôtel (port 9111) avec deux changements incompatibles du contrat :
+  - lits : int32 -> sint32 (même numéro 3)
+  - prix_sejour_centimes : numéro 4 -> 6
+L'agence interrogée est l'ancienne (JAR construit avant), qui lit encore lits = 3 (int32) et prix = 4 (int64).
+
+$ java -jar ancienne-agence/agence-ancienne.jar config/agence-vers-copie.properties --demo
+Agence agence-a : recherche 2027-02-10 -> 2027-02-13, 2 personne(s), deadline 2000 ms, 1 hôtel(s)
+  [  507 ms] copie : 2 offre(s)
+Offres obtenues :
+  copie/C-2  Double    4 lit(s)  0,00 EUR  (Hotel Antigone)
+  copie/C-3  Familiale 8 lit(s)  0,00 EUR  (Hotel Antigone)
+Hôtels qui n'ont pas répondu :
+Total : 511 ms
+
+Lecture : aucune erreur, aucun statut d'échec, aucune exception. Mais les données sont fausses :
+  - le prix est 0,00 EUR (champ 4 absent pour l'ancien lecteur : valeur par défaut 0) ;
+  - les lits sont doublés : 2 lits est écrit en zigzag (sint32 : 2 -> 4), l'ancien lecteur lit 4 ; 4 lits -> 8.
+Valeurs réelles : C-2 = 2 lits, 243,00 EUR ; C-3 = 4 lits, 351,00 EUR.

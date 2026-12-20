@@ -1,0 +1,22 @@
+(agence-b arrêtée avec Ctrl+C)
+> chercher 2027-04-10 2027-04-13 2
+Recherche 2027-04-10 -> 2027-04-13, 2 personne(s)...
+  [   17 ms] agence agence-b : ECHEC INDISPONIBLE
+  [   23 ms] hôtel hotel4 via agence-a : ECHEC INDISPONIBLE
+  [   61 ms] agence-a / hotel2 : 2 offre(s)
+             279,30 EUR  hotel2/P-3  Triple
+             427,50 EUR  hotel2/P-4  Suite
+  [   63 ms] agence-a / hotel1 : 2 offre(s)
+             243,00 EUR  hotel1/C-2  Double
+             351,00 EUR  hotel1/C-3  Familiale
+  [ 2027 ms] hôtel hotel3 via agence-a : ECHEC LENT
+Classement final par prix :
+   1. 243,00 EUR  agence-a hotel1/C-2 Double    2 lit(s)  (Hotel Antigone)
+   2. 279,30 EUR  agence-a hotel2/P-3 Triple    3 lit(s)  (Hotel du Port)
+   3. 351,00 EUR  agence-a hotel1/C-3 Familiale 4 lit(s)  (Hotel Antigone)
+   4. 427,50 EUR  agence-a hotel2/P-4 Suite     4 lit(s)  (Hotel du Port)
+N'ont pas répondu :
+  agence agence-b : INDISPONIBLE - agence agence-b injoignable
+  hôtel hotel4 (via agence-a) : INDISPONIBLE - hôtel injoignable
+  hôtel hotel3 (via agence-a) : LENT - pas de réponse en 2000 ms
+Terminé en 2033 ms.

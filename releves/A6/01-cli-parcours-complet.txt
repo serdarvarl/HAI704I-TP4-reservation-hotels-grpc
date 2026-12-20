@@ -1,0 +1,47 @@
+> chercher 2027-04-10 2027-04-13 2
+Recherche 2027-04-10 -> 2027-04-13, 2 personne(s)...
+  [  362 ms] hôtel hotel4 via agence-a : ECHEC INDISPONIBLE
+  [  677 ms] agence-a / hotel1 : 2 offre(s)
+             243,00 EUR  hotel1/C-2  Double
+             351,00 EUR  hotel1/C-3  Familiale
+  [  752 ms] hôtel hotel4 via agence-b : ECHEC INDISPONIBLE
+  [  790 ms] agence-a / hotel2 : 3 offre(s)
+             222,30 EUR  hotel2/P-2  Double
+             279,30 EUR  hotel2/P-3  Triple
+             427,50 EUR  hotel2/P-4  Suite
+  [  834 ms] agence-b / hotel1 : 2 offre(s)
+             283,50 EUR  hotel1/C-2  Double
+             409,50 EUR  hotel1/C-3  Familiale
+  [  844 ms] agence-b / hotel2 : 3 offre(s)
+             234,00 EUR  hotel2/P-2  Double
+             294,00 EUR  hotel2/P-3  Triple
+             450,00 EUR  hotel2/P-4  Suite
+  [ 2424 ms] hôtel hotel3 via agence-a : ECHEC LENT
+  [ 2712 ms] hôtel hotel3 via agence-b : ECHEC LENT
+Classement final par prix :
+   1. 222,30 EUR  agence-a hotel2/P-2 Double    2 lit(s)  (Hotel du Port)
+   2. 234,00 EUR  agence-b hotel2/P-2 Double    2 lit(s)  (Hotel du Port)
+   3. 243,00 EUR  agence-a hotel1/C-2 Double    2 lit(s)  (Hotel Antigone)
+   4. 279,30 EUR  agence-a hotel2/P-3 Triple    3 lit(s)  (Hotel du Port)
+   5. 283,50 EUR  agence-b hotel1/C-2 Double    2 lit(s)  (Hotel Antigone)
+   6. 294,00 EUR  agence-b hotel2/P-3 Triple    3 lit(s)  (Hotel du Port)
+   7. 351,00 EUR  agence-a hotel1/C-3 Familiale 4 lit(s)  (Hotel Antigone)
+   8. 409,50 EUR  agence-b hotel1/C-3 Familiale 4 lit(s)  (Hotel Antigone)
+   9. 427,50 EUR  agence-a hotel2/P-4 Suite     4 lit(s)  (Hotel du Port)
+  10. 450,00 EUR  agence-b hotel2/P-4 Suite     4 lit(s)  (Hotel du Port)
+N'ont pas répondu :
+  hôtel hotel4 (via agence-a) : INDISPONIBLE - hôtel injoignable
+  hôtel hotel4 (via agence-b) : INDISPONIBLE - hôtel injoignable
+  hôtel hotel3 (via agence-a) : LENT - pas de réponse en 2000 ms
+  hôtel hotel3 (via agence-b) : LENT - pas de réponse en 2000 ms
+Terminé en 2726 ms.
+> consulter 1
+  Hotel du Port (3 étoiles), Sete
+  chambre Double, 2 lit(s), 222,30 EUR via agence-a
+> photo 1
+  Photo enregistrée : .../source/photo-hotel2_P-2.jpg (42709 octets, image/jpeg)
+> reserver 1 Dupont Marie
+  Réservation confirmée. Référence : R-1BF13E68, 222,30 EUR (id_demande cmp-c7c44772-8556-4357-9c30-fb6fb1cc458f)
+> rejouer
+  Rejeu avec le même id_demande : cmp-c7c44772-8556-4357-9c30-fb6fb1cc458f
+  Réservation confirmée. Référence : R-1BF13E68, 222,30 EUR (id_demande cmp-c7c44772-8556-4357-9c30-fb6fb1cc458f)

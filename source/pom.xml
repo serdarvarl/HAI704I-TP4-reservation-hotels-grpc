@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  TP 4 : hôtels, agences et comparateur en gRPC.
+  Cinq modules construits ensemble, mais lancés comme des processus séparés :
+    contrat-hotel     - le .proto de l'hôtel (messages, stubs)
+    contrat-agence    - le .proto de l'agence (messages, stubs)
+    hotel             - Spring Boot + démarreur gRPC + Spring Data JPA / H2
+    agence            - gRPC Java seul : serveur pour le comparateur, client des hôtels
+    comparateur       - gRPC Java seul : client des agences, avec la console
+  Le parent Spring Boot fixe les versions de toute la pile gRPC / Protobuf.
+  Aucun module de processus ne dépend d'un autre module de processus :
+  ils ne partagent que des contrats.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>4.1.3</version>
+    <relativePath/>
+  </parent>
+
+  <groupId>fr.umontpellier.hai704i</groupId>
+  <artifactId>tp4-grpc</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <name>tp4-grpc</name>
+
+  <properties>
+    <java.version>17</java.version>
+  </properties>
+
+  <modules>
+    <module>contrat-hotel</module>
+    <module>contrat-agence</module>
+    <module>hotel</module>
+    <module>agence</module>
+    <module>comparateur</module>
+  </modules>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>fr.umontpellier.hai704i</groupId>
+        <artifactId>contrat-hotel</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>fr.umontpellier.hai704i</groupId>
+        <artifactId>contrat-agence</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+</project>

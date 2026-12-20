@@ -1,0 +1,15 @@
+Agence agence-a : recherche 2027-02-10 -> 2027-02-13, 2 personne(s), deadline 2000 ms, 4 hôtel(s)
+  [  149 ms] hotel4 : ECHEC INDISPONIBLE (UNAVAILABLE) hôtel injoignable
+  [  627 ms] hotel1 : 2 offre(s)
+  [  627 ms] hotel2 : 3 offre(s)
+  [ 2027 ms] hotel3 : ECHEC LENT (DEADLINE_EXCEEDED) pas de réponse en 2000 ms
+Offres obtenues :
+  hotel1/C-2 Double    2 lit(s)  24300 centimes  (Hotel Antigone)
+  hotel1/C-3 Familiale 4 lit(s)  35100 centimes  (Hotel Antigone)
+  hotel2/P-2 Double    2 lit(s)  22230 centimes  (Hotel du Port)
+  hotel2/P-3 Triple    3 lit(s)  27930 centimes  (Hotel du Port)
+  hotel2/P-4 Suite     4 lit(s)  42750 centimes  (Hotel du Port)
+Hôtels qui n'ont pas répondu :
+  hotel4 : INDISPONIBLE - hôtel injoignable
+  hotel3 : LENT - pas de réponse en 2000 ms
+Total : 2037 ms

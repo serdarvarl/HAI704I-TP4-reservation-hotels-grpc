@@ -1,0 +1,78 @@
+syntax = "proto3";
+
+package hai704i.hotel.v1;
+
+option java_multiple_files = true;
+option java_package = "fr.umontpellier.hai704i.hotel.v1";
+option java_outer_classname = "HotelProto";
+
+service Hotel {
+  rpc RechercherOffres(RechercherOffresRequete) returns (RechercherOffresReponse);
+  rpc ConsulterOffre(ConsulterOffreRequete) returns (ConsulterOffreReponse);
+  rpc ObtenirPhoto(ObtenirPhotoRequete) returns (ObtenirPhotoReponse);
+  rpc Reserver(ReserverRequete) returns (ReserverReponse);
+}
+
+// Un séjour : deux dates ISO (aaaa-mm-jj) et un nombre de personnes.
+message Sejour {
+  string arrivee = 1;
+  string depart = 2;
+  int32 personnes = 3;
+}
+
+message InfoHotel {
+  string nom = 1;
+  string pays = 2;
+  string ville = 3;
+  string rue = 4;
+  string numero = 5;
+  int32 etoiles = 6;
+}
+
+message Offre {
+  string id_offre = 1;          // identifie la chambre
+  string type_chambre = 2;
+  int32 lits = 3;
+  int64 prix_sejour_centimes = 4; // prix du séjour pour l'agence appelante
+  // A7 : champ AJOUTÉ avec un numéro neuf (jamais utilisé avant). Les agences construites
+  // avant cette ligne l'ignorent : pour elles, c'est un champ inconnu, conservé mais non lu.
+  bool petit_dejeuner_inclus = 5;
+}
+
+message RechercherOffresRequete {
+  Sejour sejour = 1;
+  optional int64 prix_max_centimes = 2;
+}
+message RechercherOffresReponse {
+  InfoHotel hotel = 1;
+  repeated Offre offres = 2;    // liste vide = aucune offre, pas une erreur
+}
+
+message ConsulterOffreRequete {
+  string id_offre = 1;
+  Sejour sejour = 2;
+}
+message ConsulterOffreReponse {
+  InfoHotel hotel = 1;
+  Offre offre = 2;
+}
+
+message ObtenirPhotoRequete {
+  string id_offre = 1;
+}
+message ObtenirPhotoReponse {
+  bytes contenu = 1;
+  string type_media = 2;        // ex. image/jpeg
+}
+
+message ReserverRequete {
+  string id_demande = 1;        // clé de rejeu
+  string id_offre = 2;
+  Sejour sejour = 3;
+  string nom = 4;
+  string prenom = 5;
+}
+message ReserverReponse {
+  string reference = 1;
+  int64 prix_sejour_centimes = 2;
+}

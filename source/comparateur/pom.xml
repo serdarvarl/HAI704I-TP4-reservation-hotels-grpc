@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Le comparateur : client gRPC des agences (contrat-agence) et console. Ne connaît aucun hôtel.
+  gRPC Java seul, sans Spring : le canal, les stubs, les deadlines et l'arrêt
+  sont écrits à la main (comme le client de l'annexe 2).
+  Le greffon Spring Boot ne sert qu'à fabriquer un JAR exécutable autonome.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>fr.umontpellier.hai704i</groupId>
+    <artifactId>tp4-grpc</artifactId>
+    <version>1.0.0</version>
+  </parent>
+
+  <artifactId>comparateur</artifactId>
+
+  <dependencies>
+    <dependency>
+      <groupId>fr.umontpellier.hai704i</groupId>
+      <artifactId>contrat-agence</artifactId>
+    </dependency>
+    <!-- le transport réseau HTTP/2 -->
+    <dependency>
+      <groupId>io.grpc</groupId>
+      <artifactId>grpc-netty-shaded</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>io.grpc</groupId>
+      <artifactId>grpc-inprocess</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+        <configuration>
+          <mainClass>hai704i.comparateur.Application</mainClass>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
